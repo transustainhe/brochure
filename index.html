@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TranSustain HE Broşürü</title>
+<meta name="description" content="TranSustain HE proje broşürü: üniversitelerin sürdürülebilirliğini çevresel, toplumsal ve ekonomik boyutlarıyla değerlendiren model ve 2027 pilot uygulaması.">
+
+<style>
+:root{--g:#1B4D38;--g2:#123627;--cream:#F5EEE2;--paper:#FBF7EF;--lg:#CFE3B7;--line:#E0D5C1;--mut:#5d6b62;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--g2);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+.brand img{height:44px;width:auto;border-radius:8px;background:#fff;padding:4px 8px}
+.brand span{font-weight:700;font-size:15px;letter-spacing:.01em}
+.lang{display:inline-flex;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{appearance:none;border:0;background:transparent;color:var(--g);font:inherit;font-weight:700;font-size:13px;padding:7px 15px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--g);color:#fff}
+.lang button:focus-visible,.nav button:focus-visible,.dl:focus-visible{outline:3px solid #7fb08f;outline-offset:2px}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px;text-wrap:balance}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 18px}
+.stage{position:relative;display:flex;justify-content:center;padding:6px 0 4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book{position:relative;perspective:2600px;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.1,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden;box-shadow:0 10px 28px rgba(18,54,39,.18)}
+.face img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.face.back{transform:rotateY(180deg)}
+.face.front::after,.face.back::after{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none}
+.spread .face.front::after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.spread .face.back::after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0))}
+.single.book{overflow:hidden;box-shadow:0 10px 28px rgba(18,54,39,.18)}
+.single .face{box-shadow:none}
+.single .leaf.flipped{pointer-events:none}
+.face.front::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(270deg,rgba(0,0,0,.34),rgba(0,0,0,.05) 45%,rgba(0,0,0,0) 70%)}
+.face.back::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,.05) 45%,rgba(0,0,0,0) 70%)}
+.leaf.turning .face::before{animation:curl .9s ease-in-out}
+.leaf.turning .face{box-shadow:0 14px 44px rgba(0,0,0,.34)}
+.leaf.dragging{transition:none !important}
+.leaf.dragging .face::before{opacity:.55}
+@keyframes curl{0%{opacity:0}45%{opacity:.75}100%{opacity:0}}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.nav button{appearance:none;border:1.5px solid var(--g);background:#fff;color:var(--g);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:not(:disabled):hover{background:var(--g);color:#fff}
+.count{min-width:86px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.hint{text-align:center;color:var(--mut);font-size:13px;margin:8px 0 0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dl{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;background:var(--g);color:#fff}
+.dl.alt{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.about{max-width:70ch;margin:30px auto 0;padding-top:20px;border-top:1px solid var(--line);color:#3b4a41}
+.about h2{font-size:17px;margin:0 0 6px;color:var(--g2)}
+.about p{margin:0 0 8px}
+.note{font-size:12.5px;color:var(--mut)}
+.swipe,.tip{display:none}
+@media (max-width:720px){
+  .swipe{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:16.5px;line-height:1.25}
+  .swipe svg{width:30px;height:30px;flex:none;animation:nudge 1.5s ease-in-out infinite}
+  .hint{display:none}
+  .tip{display:flex;align-items:center;gap:8px;position:absolute;right:14px;top:300px;z-index:200;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(18,54,39,.94);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:nudge 1.5s ease-in-out infinite}
+  .tip svg{width:22px;height:22px}
+  .stage.used .tip{display:none}
+  .single .leaf.peek{animation:peek 2.2s ease-in-out .7s 3}
+}
+@keyframes nudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(-10px)}}
+@keyframes peek{0%,55%,100%{transform:rotateY(0deg)}25%{transform:rotateY(-26deg)}}
+@media (prefers-reduced-motion:reduce){.leaf,.book{transition:none !important}.swipe svg,.tip,.single .leaf.peek{animation:none !important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.transustainhe.eu"><img src="sayfalar/logo.png" alt="TranSustain HE"><span data-t="brand">Proje Broşürü</span></a>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">Türkçe</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <h1 data-t="h1">Yeşil kampüsten sürdürülebilir üniversiteye</h1>
+  <p class="lead" data-t="lead">TranSustain HE broşürünü kitapçık gibi çevirerek okuyabilirsiniz.</p>
+
+  <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span data-t="swipe">Çevirmek için parmağınızla sola kaydırın</span></div>
+  <div class="stage" id="stage" aria-roledescription="kitapçık">
+    <div class="book" id="book"></div>
+    <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span data-t="tip">Kaydırın</span></div>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Önceki sayfa">&#8592;</button>
+    <div class="count" id="count" aria-live="polite"></div>
+    <button type="button" id="next" aria-label="Sonraki sayfa">&#8594;</button>
+  </div>
+  <p class="hint" data-t="hint">Sayfayı çevirmek için sayfaya tıklayın, okları kullanın ya da parmağınızla kaydırın.</p>
+
+  <div class="actions">
+    <a class="dl" id="pdf" href="TranSustain-HE-Brosur-TR.pdf" target="_blank" rel="noopener" data-t="pdf">Broşürü PDF olarak aç</a>
+    <a class="dl alt" href="https://www.transustainhe.eu" data-t="site">Proje web sitesi</a>
+  </div>
+
+  <section class="about">
+    <h2 data-t="a_h">TranSustain HE hakkında</h2>
+    <p data-t="a_1">TranSustain HE, üniversitelerin sürdürülebilirliğini çevresel, toplumsal ve ekonomik boyutlarıyla bir bütün olarak değerlendiren, veriye dayalı bir model ve bu modeli uygulayan dijital bir değerlendirme sistemi geliştiriyor.</p>
+    <p data-t="a_2">Proje, Erasmus+ Yükseköğretimde İş Birliği Ortaklığı kapsamında dört ülkeden yedi kurumun ortaklığıyla Ekim 2025 – Ekim 2027 arasında yürütülüyor. 2027'de üniversitelerde pilot uygulama yapılacak.</p>
+    <p class="note" data-t="a_3">Avrupa Birliği tarafından ortak finanse edilmektedir. Ancak ifade edilen görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği'nin ya da Türkiye Ulusal Ajansı'nın görüşlerini yansıtmak zorunda değildir. Avrupa Birliği ve hibe veren kurum bunlardan sorumlu tutulamaz. Proje No: 2025-1-TR01-KA220-HED-000362010</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var N=6, RATIO=1910/900;
+  var T={
+    tr:{brand:'Proje Broşürü',h1:'Yeşil kampüsten sürdürülebilir üniversiteye',lead:'TranSustain HE broşürünü kitapçık gibi çevirerek okuyabilirsiniz.',hint:'Sayfayı çevirmek için sayfaya tıklayın, okları kullanın ya da parmağınızla kaydırın.',pdf:'Broşürü PDF olarak aç',site:'Proje web sitesi',a_h:'TranSustain HE hakkında',
+      a_1:'TranSustain HE, üniversitelerin sürdürülebilirliğini çevresel, toplumsal ve ekonomik boyutlarıyla bir bütün olarak değerlendiren, veriye dayalı bir model ve bu modeli uygulayan dijital bir değerlendirme sistemi geliştiriyor.',
+      a_2:'Proje, Erasmus+ Yükseköğretimde İş Birliği Ortaklığı kapsamında dört ülkeden yedi kurumun ortaklığıyla Ekim 2025 – Ekim 2027 arasında yürütülüyor. 2027\'de üniversitelerde pilot uygulama yapılacak.',
+      a_3:'Avrupa Birliği tarafından ortak finanse edilmektedir. Ancak ifade edilen görüş ve düşünceler yalnızca yazar(lar)a aittir ve Avrupa Birliği\'nin ya da Türkiye Ulusal Ajansı\'nın görüşlerini yansıtmak zorunda değildir. Avrupa Birliği ve hibe veren kurum bunlardan sorumlu tutulamaz. Proje No: 2025-1-TR01-KA220-HED-000362010',
+      prev:'Önceki sayfa',next:'Sonraki sayfa',page:'Sayfa',of:'/',pdfHref:'TranSustain-HE-Brosur-TR.pdf',
+      alt:['Kapak: Yeşil kampüsten sürdürülebilir üniversiteye','Neden bu proje?','TranSustain HE modeli: sürdürülebilir üniversite, üç boyutuyla','Yol haritası: modelden uygulamaya','2027 pilot uygulaması','Proje ortakları ve iletişim']},
+    en:{brand:'Project Brochure',h1:'From green campus to sustainable university',lead:'Read the TranSustain HE brochure by turning its pages like a booklet.',hint:'Click a page, use the arrows or swipe to turn the page.',pdf:'Open the brochure as PDF',site:'Project website',a_h:'About TranSustain HE',
+      a_1:'TranSustain HE is developing a data-driven model that assesses the sustainability of universities as a whole, across its environmental, social and economic dimensions, together with a digital assessment system that puts the model into practice.',
+      a_2:'The project runs from October 2025 to October 2027 as an Erasmus+ Cooperation Partnership in Higher Education, with seven partner organisations from four countries. The model will be piloted at universities in 2027.',
+      a_3:'Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the Turkish National Agency. Neither the European Union nor the Turkish National Agency can be held responsible for them. Project No: 2025-1-TR01-KA220-HED-000362010',
+      prev:'Previous page',next:'Next page',page:'Page',of:'/',pdfHref:'TranSustain-HE-Brochure-EN.pdf',
+      alt:['Cover: From green campus to sustainable university','Why this project?','The TranSustain HE model: the sustainable university, in three dimensions','Roadmap: from model to practice','2027 pilot implementation','Project partners and contact']}
+  };
+  T.tr.swipe='Çevirmek için parmağınızla sola kaydırın'; T.tr.tip='Kaydırın';
+  T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe';
+  var lang='tr', pos=0, mode='', leaves=[], used=false;
+  function markUsed(){ if(used) return; used=true; document.getElementById('stage').classList.add('used'); leaves.forEach(function(l){l.classList.remove('peek');}); }
+  var book=document.getElementById('book'), stage=document.getElementById('stage');
+  var prevB=document.getElementById('prev'), nextB=document.getElementById('next'), count=document.getElementById('count');
+  // language: address (#tr / #en) first, then the visitor's own earlier choice, then the browser language
+  function browserLang(){ try{ var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']); for(var i=0;i<ls.length;i++){ var c=String(ls[i]).toLowerCase(); if(c.indexOf('tr')===0) return 'tr'; if(c) return 'en'; } }catch(e){} return 'en'; }
+  function hashLang(){ return location.hash==='#en'?'en':(location.hash==='#tr'?'tr':''); }
+  lang=browserLang();
+  try{var s=localStorage.getItem('tshe-lang'); if(s==='en'||s==='tr') lang=s;}catch(e){}
+  if(hashLang()) lang=hashLang();
+  window.addEventListener('hashchange',function(){ var h=hashLang(); if(h&&h!==lang) setLang(h); });
+
+  function src(i){return 'sayfalar/'+lang+'-'+i+'.jpg';}
+  function img(i){var im=document.createElement('img'); im.src=src(i); im.alt=T[lang].alt[i-1]; im.dataset.p=i; im.draggable=false; return im;}
+  function face(cls,i){var f=document.createElement('div'); f.className='face '+cls; if(i) f.appendChild(img(i)); return f;}
+
+  function build(){
+    var m=window.matchMedia('(max-width: 720px)').matches?'single':'spread';
+    var avail=stage.clientWidth;
+    var maxH=Math.max(380,Math.min(window.innerHeight*0.68,860));
+    var pw=m==='single'?Math.min(avail-4,520):Math.min((avail-8)/2,Math.max(maxH/RATIO,340));
+    pw=Math.floor(pw); var ph=Math.round(pw*RATIO);
+    if(m!==mode){
+      // keep the reader on the same page when the layout changes
+      var page=currentPage();
+      mode=m; book.innerHTML=''; leaves=[]; book.className='book '+mode;
+      var count_=mode==='single'?N:N/2;
+      for(var k=0;k<count_;k++){
+        var lf=document.createElement('div'); lf.className='leaf';
+        if(mode==='single'){lf.appendChild(face('front',k+1));}
+        else{lf.appendChild(face('front',2*k+1)); lf.appendChild(face('back',2*k+2));}
+        (function(idx){lf.addEventListener('click',function(){ if(dragged) return; go(idx<pos?idx:idx+1); });})(k);
+        book.appendChild(lf); leaves.push(lf);
+      }
+      pos=mode==='single'?page-1:Math.floor(page/2);
+      if(mode==='single'&&!used&&leaves[pos]) leaves[pos].classList.add('peek');
+    }
+    book.style.width=(mode==='single'?pw:pw*2)+'px'; book.style.height=ph+'px';
+    leaves.forEach(function(lf){lf.style.width=pw+'px'; lf.style.left=(mode==='single'?0:pw)+'px';});
+    render(true);
+  }
+  function currentPage(){ if(!mode) return 1; return mode==='single'?pos+1:Math.max(1,pos*2); }
+  function render(instant){
+    var n=leaves.length;
+    leaves.forEach(function(lf,i){
+      var fl=i<pos; lf.classList.toggle('flipped',fl);
+      lf.style.zIndex=fl?(i+1):(n-i+10);
+      lf.setAttribute('aria-hidden', mode==='single' && i!==pos ? 'true':'false');
+    });
+    if(mode==='spread'){
+      var pw=parseFloat(leaves[0].style.width);
+      var shift=pos===0?-pw/2:(pos===n?pw/2:0);
+      book.style.transform='translateX('+shift+'px)';
+    } else book.style.transform='none';
+    var max=mode==='single'?n-1:n;
+    prevB.disabled=pos<=0; nextB.disabled=pos>=max;
+    var t=T[lang], label;
+    if(mode==='single') label=t.page+' '+(pos+1)+' '+t.of+' '+N;
+    else if(pos===0) label=t.page+' 1 '+t.of+' '+N;
+    else if(pos===n) label=t.page+' '+N+' '+t.of+' '+N;
+    else label=t.page+' '+(pos*2)+'–'+(pos*2+1)+' '+t.of+' '+N;
+    count.textContent=label;
+  }
+  function go(p){
+    var max=mode==='single'?leaves.length-1:leaves.length;
+    p=Math.max(0,Math.min(max,p)); if(p===pos) return;
+    markUsed();
+    // lift the turning leaf above the others while it moves
+    var moving=p>pos?leaves[pos]:leaves[p];
+    if(moving){ moving.style.zIndex=99; moving.classList.add('turning'); (function(m){setTimeout(function(){m.classList.remove('turning');},950);})(moving); }
+    pos=p; requestAnimationFrame(function(){ render(); });
+  }
+  function setLang(l,remember){
+    lang=l; if(remember){ try{localStorage.setItem('tshe-lang',l);}catch(e){} }
+    document.documentElement.lang=l;
+    var t=T[l];
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t'); if(t[k]) el.textContent=t[k];});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false');});
+    document.getElementById('pdf').setAttribute('href',t.pdfHref);
+    prevB.setAttribute('aria-label',t.prev); nextB.setAttribute('aria-label',t.next);
+    book.querySelectorAll('img').forEach(function(im){var i=+im.dataset.p; im.src=src(i); im.alt=t.alt[i-1];});
+    if(mode) render(true);
+  }
+  prevB.addEventListener('click',function(){go(pos-1);});
+  nextB.addEventListener('click',function(){go(pos+1);});
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){go(pos+1);} else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(pos-1);}
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+  // swipe: the page follows the finger, then completes or falls back
+  var x0=null,y0=null,dragged=false,dl=null,dir=0,prog=0;
+  function pageW(){return parseFloat(leaves[0].style.width)||300;}
+  stage.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'&&e.button!==0) return; x0=e.clientX;y0=e.clientY;dragged=false;dl=null;dir=0;prog=0; });
+  stage.addEventListener('pointermove',function(e){
+    if(x0===null) return; var dx=e.clientX-x0, dy=e.clientY-y0;
+    if(!dl){
+      if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2) return;
+      var max=mode==='single'?leaves.length-1:leaves.length;
+      dir=dx<0?1:-1;
+      if(dir===1&&pos>=max){x0=null;return;} if(dir===-1&&pos<=0){x0=null;return;}
+      markUsed();
+      dl=dir===1?leaves[pos]:leaves[pos-1]; dl.classList.add('dragging'); dl.style.zIndex=99; dragged=true;
+      try{stage.setPointerCapture(e.pointerId);}catch(err){}
+    }
+    prog=Math.max(0,Math.min(1,Math.abs(dx)/pageW()));
+    var ang=dir===1?-180*prog:-180+180*prog;
+    dl.style.transform='rotateY('+ang+'deg)';
+  });
+  function endDrag(){
+    if(x0===null&&!dl) return; x0=null;
+    if(!dl) return;
+    var leaf=dl, d=dir, p=prog; dl=null;
+    leaf.classList.remove('dragging'); leaf.style.transform='';
+    if(p>0.22){ pos=pos+d; }
+    leaf.classList.add('turning'); setTimeout(function(){leaf.classList.remove('turning');},950);
+    requestAnimationFrame(function(){render();});
+    setTimeout(function(){dragged=false;},350);
+  }
+  stage.addEventListener('dragstart',function(e){e.preventDefault();});
+  stage.addEventListener('selectstart',function(e){e.preventDefault();});
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',endDrag);
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(build,120);});
+  setLang(lang); build();
+})();
+</script>
+
+</body>
+</html>
