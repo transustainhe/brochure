@@ -55,15 +55,22 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 .about h2{font-size:17px;margin:0 0 6px;color:var(--g2)}
 .about p{margin:0 0 8px}
 .note{font-size:12.5px;color:var(--mut)}
-.swipe,.tip{display:none}
+.swipe{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:0 auto 14px;padding:10px 22px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:15.5px;line-height:1.25}
+.swipe svg{width:26px;height:26px;flex:none;animation:nudge 1.5s ease-in-out infinite}
+.swipe .m{display:none}
+.hint{display:none}
+.stage{position:relative}
+.tip{display:flex;align-items:center;gap:8px;position:absolute;right:calc(50% - var(--pw,300px)/2 + 16px);top:30%;z-index:200;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(18,54,39,.94);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:nudge 1.5s ease-in-out infinite}
+.tip svg{width:22px;height:22px}
+.tip .m{display:none}
+.stage.used .tip{display:none}
+.leaf.peek{animation:peek 2.2s ease-in-out .7s 3}
 @media (max-width:720px){
-  .swipe{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:16.5px;line-height:1.25}
-  .swipe svg{width:30px;height:30px;flex:none;animation:nudge 1.5s ease-in-out infinite}
-  .hint{display:none}
-  .tip{display:flex;align-items:center;gap:8px;position:absolute;right:14px;top:300px;z-index:200;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(18,54,39,.94);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;animation:nudge 1.5s ease-in-out infinite}
-  .tip svg{width:22px;height:22px}
-  .stage.used .tip{display:none}
-  .single .leaf.peek{animation:peek 2.2s ease-in-out .7s 3}
+  .swipe{width:auto;margin:0 0 12px;padding:12px 16px;border-radius:14px;font-size:16.5px}
+  .swipe svg{width:30px;height:30px}
+  .swipe .m,.tip .m{display:inline}
+  .swipe .d,.tip .d{display:none}
+  .tip{right:14px;top:300px}
 }
 @keyframes nudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(-10px)}}
 #full{display:none}
@@ -85,11 +92,8 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 .launch .lcta b{display:block;font-size:18px;line-height:1.2}
 .launch .lcta small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
 @keyframes peek{0%,55%,100%{transform:rotateY(0deg)}25%{transform:rotateY(-26deg)}}
-@media (prefers-reduced-motion:reduce){.leaf,.book{transition:none !important}.swipe svg,.tip,.single .leaf.peek{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.leaf,.book{transition:none !important}.swipe svg,.tip,.leaf.peek{animation:none !important}}
 </style>
-</head>
-<body>
-
 
 <a class="launch" id="launch" href="#" target="_blank" rel="noopener"><img id="launchimg" alt=""><span class="lcta"><b data-t="open">Broşürü aç</b><small data-t="openSub">6 sayfa · tam ekran</small></span></a>
 <div class="wrap">
@@ -104,10 +108,10 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   <h1 data-t="h1">Yeşil kampüsten sürdürülebilir üniversiteye</h1>
   <p class="lead" data-t="lead">TranSustain HE broşürünü kitapçık gibi çevirerek okuyabilirsiniz.</p>
 
-  <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span data-t="swipe">Çevirmek için parmağınızla sola kaydırın</span></div>
+  <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="swipe">Çevirmek için parmağınızla sola kaydırın</span><span class="d" data-t="swiped">Çevirmek için sayfaya tıklayın ya da sürükleyin</span></div>
   <div class="stage" id="stage" aria-roledescription="kitapçık">
     <div class="book" id="book"></div>
-    <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span data-t="tip">Kaydırın</span></div>
+    <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="tip">Kaydırın</span><span class="d" data-t="tipd">Çevirin</span></div>
   </div>
 
   <div class="nav">
@@ -133,7 +137,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 
 <script>
 (function(){
-  var N=6, RATIO=1910/900;
+  var N=6, RATIO=1910/900, R_TALL=1910/900, R_WIDE=1561/1100, wide=false;
   var T={
     tr:{brand:'Proje Broşürü',h1:'Yeşil kampüsten sürdürülebilir üniversiteye',lead:'TranSustain HE broşürünü kitapçık gibi çevirerek okuyabilirsiniz.',hint:'Sayfayı çevirmek için sayfaya tıklayın, okları kullanın ya da parmağınızla kaydırın.',pdf:'Broşürü PDF olarak aç',site:'Proje web sitesi',a_h:'TranSustain HE hakkında',
       a_1:'TranSustain HE, üniversitelerin sürdürülebilirliğini çevresel, toplumsal ve ekonomik boyutlarıyla bir bütün olarak değerlendiren, veriye dayalı bir model ve bu modeli uygulayan dijital bir değerlendirme sistemi geliştiriyor.',
@@ -148,8 +152,8 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
       prev:'Previous page',next:'Next page',page:'Page',of:'/',pdfHref:'TranSustain-HE-Brochure-EN.pdf',
       alt:['Cover: From green campus to sustainable university','Why this project?','The TranSustain HE model: the sustainable university, in three dimensions','Roadmap: from model to practice','2027 pilot implementation','Project partners and contact']}
   };
-  T.tr.swipe='Çevirmek için parmağınızla sola kaydırın'; T.tr.tip='Kaydırın';
-  T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe';
+  T.tr.swipe='Çevirmek için parmağınızla sola kaydırın'; T.tr.tip='Kaydırın'; T.tr.swiped='Çevirmek için sayfaya tıklayın ya da sürükleyin'; T.tr.tipd='Çevirin';
+  T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe'; T.en.swiped='Click or drag the page to turn it'; T.en.tipd='Turn';
   T.tr.full='Tam ekran aç'; T.en.full='Open full screen';
   // when the page is shown inside another site (an embedded frame) it switches to a compact view that fits the frame
   var embedded=false; try{ embedded=window.self!==window.top; }catch(e){ embedded=true; }
@@ -166,16 +170,17 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   if(hashLang()) lang=hashLang();
   window.addEventListener('hashchange',function(){ var h=hashLang(); if(h&&h!==lang) setLang(h); });
 
-  function src(i){return 'sayfalar/'+lang+'-'+i+'.jpg';}
+  function src(i){return 'sayfalar/'+lang+(wide?'-a':'-')+i+'.jpg';}
   function img(i){var im=document.createElement('img'); im.src=src(i); im.alt=T[lang].alt[i-1]; im.dataset.p=i; im.draggable=false; return im;}
   function face(cls,i){var f=document.createElement('div'); f.className='face '+cls; if(i) f.appendChild(img(i)); return f;}
 
   function build(){
     if(embedded) document.documentElement.classList.toggle('narrow',window.innerWidth<460);
     var m=embedded?(stage.clientWidth<460?'single':'spread'):(window.matchMedia('(max-width: 720px)').matches?'single':'spread');
+    wide=(m==='spread'); RATIO=wide?R_WIDE:R_TALL;
     var avail=stage.clientWidth;
-    var maxH=Math.max(380,Math.min(window.innerHeight*0.68,860));
-    var pw=m==='single'?Math.min(avail-4,520):Math.min((avail-8)/2,Math.max(maxH/RATIO,340));
+    var maxH=Math.max(380,Math.min(window.innerHeight*(m==='single'?0.68:0.86),900));
+    var pw=m==='single'?Math.min(avail-4,520):Math.min((avail-8)/2,Math.max(maxH/RATIO,400));
     if(embedded){ var fitH=Math.max(240,window.innerHeight-190); pw=m==='single'?Math.min(avail-4,fitH/RATIO):Math.min((avail-8)/2,fitH/RATIO); }
     pw=Math.floor(pw); var ph=Math.round(pw*RATIO);
     if(m!==mode){
@@ -191,9 +196,9 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
         book.appendChild(lf); leaves.push(lf);
       }
       pos=mode==='single'?page-1:Math.floor(page/2);
-      if(mode==='single'&&!used&&leaves[pos]) leaves[pos].classList.add('peek');
+      if(!used&&pos===0&&leaves[0]) leaves[0].classList.add('peek');
     }
-    book.style.width=(mode==='single'?pw:pw*2)+'px'; book.style.height=ph+'px';
+    stage.style.setProperty('--pw',pw+'px'); book.style.width=(mode==='single'?pw:pw*2)+'px'; book.style.height=ph+'px';
     leaves.forEach(function(lf){lf.style.width=pw+'px'; lf.style.left=(mode==='single'?0:pw)+'px';});
     render(true);
   }
