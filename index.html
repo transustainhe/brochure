@@ -66,6 +66,16 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   .single .leaf.peek{animation:peek 2.2s ease-in-out .7s 3}
 }
 @keyframes nudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(-10px)}}
+#full{display:none}
+.embed h1,.embed .lead,.embed .about,.embed .hint,.embed .swipe,.embed .tip,.embed #site{display:none !important}
+.embed .wrap{padding-block:8px 10px}
+.embed header.top{margin-bottom:8px}
+.embed .brand img{height:34px}
+.embed .nav{margin-top:10px}
+.embed .nav button{width:38px;height:38px;font-size:18px}
+.embed .actions{margin-top:10px}
+.embed .dl{padding:8px 16px;font-size:13.5px}
+.embed #full{display:inline-block}
 @keyframes peek{0%,55%,100%{transform:rotateY(0deg)}25%{transform:rotateY(-26deg)}}
 @media (prefers-reduced-motion:reduce){.leaf,.book{transition:none !important}.swipe svg,.tip,.single .leaf.peek{animation:none !important}}
 </style>
@@ -100,7 +110,8 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 
   <div class="actions">
     <a class="dl" id="pdf" href="TranSustain-HE-Brosur-TR.pdf" target="_blank" rel="noopener" data-t="pdf">Broşürü PDF olarak aç</a>
-    <a class="dl alt" href="https://www.transustainhe.eu" data-t="site">Proje web sitesi</a>
+    <a class="dl" id="full" href="#" target="_blank" rel="noopener" data-t="full">Tam ekran aç</a>
+    <a class="dl alt" id="site" href="https://www.transustainhe.eu" data-t="site">Proje web sitesi</a>
   </div>
 
   <section class="about">
@@ -130,6 +141,10 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   };
   T.tr.swipe='Çevirmek için parmağınızla sola kaydırın'; T.tr.tip='Kaydırın';
   T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe';
+  T.tr.full='Tam ekran aç'; T.en.full='Open full screen';
+  // when the page is shown inside another site (an embedded frame) it switches to a compact view that fits the frame
+  var embedded=false; try{ embedded=window.self!==window.top; }catch(e){ embedded=true; }
+  if(embedded) document.documentElement.classList.add('embed');
   var lang='tr', pos=0, mode='', leaves=[], used=false;
   function markUsed(){ if(used) return; used=true; document.getElementById('stage').classList.add('used'); leaves.forEach(function(l){l.classList.remove('peek');}); }
   var book=document.getElementById('book'), stage=document.getElementById('stage');
@@ -147,10 +162,11 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   function face(cls,i){var f=document.createElement('div'); f.className='face '+cls; if(i) f.appendChild(img(i)); return f;}
 
   function build(){
-    var m=window.matchMedia('(max-width: 720px)').matches?'single':'spread';
+    var m=embedded?(stage.clientWidth<460?'single':'spread'):(window.matchMedia('(max-width: 720px)').matches?'single':'spread');
     var avail=stage.clientWidth;
     var maxH=Math.max(380,Math.min(window.innerHeight*0.68,860));
     var pw=m==='single'?Math.min(avail-4,520):Math.min((avail-8)/2,Math.max(maxH/RATIO,340));
+    if(embedded){ var fitH=Math.max(240,window.innerHeight-190); pw=m==='single'?Math.min(avail-4,fitH/RATIO):Math.min((avail-8)/2,fitH/RATIO); }
     pw=Math.floor(pw); var ph=Math.round(pw*RATIO);
     if(m!==mode){
       // keep the reader on the same page when the layout changes
@@ -209,6 +225,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
     document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t'); if(t[k]) el.textContent=t[k];});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false');});
     document.getElementById('pdf').setAttribute('href',t.pdfHref);
+    document.getElementById('full').setAttribute('href',location.href.split('#')[0]+'#'+l);
     prevB.setAttribute('aria-label',t.prev); nextB.setAttribute('aria-label',t.next);
     book.querySelectorAll('img').forEach(function(im){var i=+im.dataset.p; im.src=src(i); im.alt=t.alt[i-1];});
     if(mode) render(true);
