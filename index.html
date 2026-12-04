@@ -21,7 +21,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .lang button[aria-pressed="true"]{background:var(--g);color:#fff}
 .lang button:focus-visible,.nav button:focus-visible,.dl:focus-visible{outline:3px solid #7fb08f;outline-offset:2px}
 h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px;text-wrap:balance}
-.lead{color:var(--mut);max-width:62ch;margin:0 0 18px}
+.lead{display:none}
 .stage{position:relative;display:flex;justify-content:center;padding:6px 0 4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .book{position:relative;perspective:2600px;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
 .leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.1,.2,1);cursor:pointer}
@@ -66,6 +66,11 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 .stage.used .tip{display:none}
 .leaf.peek{animation:peek 2.2s ease-in-out .7s 3}
 @media (max-width:720px){
+  h1{display:none}
+  .top{margin-bottom:10px;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+  .brand span{display:none}
+  .brand img{height:40px}
+  .tip{display:none !important}
   .swipe{width:auto;margin:0 0 12px;padding:12px 16px;border-radius:14px;font-size:16.5px}
   .swipe svg{width:30px;height:30px}
   .swipe .m,.tip .m{display:inline}
@@ -108,7 +113,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   <h1 data-t="h1">Yeşil kampüsten sürdürülebilir üniversiteye</h1>
   <p class="lead" data-t="lead">TranSustain HE broşürünü kitapçık gibi çevirerek okuyabilirsiniz.</p>
 
-  <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="swipe">Çevirmek için parmağınızla sola kaydırın</span><span class="d" data-t="swiped">Çevirmek için sayfaya tıklayın ya da sürükleyin</span></div>
+  <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="swipe">Çevirmek için sola kaydırın</span><span class="d" data-t="swiped">Çevirmek için sayfaya tıklayın ya da sürükleyin</span></div>
   <div class="stage" id="stage" aria-roledescription="kitapçık">
     <div class="book" id="book"></div>
     <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="tip">Kaydırın</span><span class="d" data-t="tipd">Çevirin</span></div>
@@ -152,7 +157,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
       prev:'Previous page',next:'Next page',page:'Page',of:'/',pdfHref:'TranSustain-HE-Brochure-EN.pdf',
       alt:['Cover: From green campus to sustainable university','Why this project?','The TranSustain HE model: the sustainable university, in three dimensions','Roadmap: from model to practice','2027 pilot implementation','Project partners and contact']}
   };
-  T.tr.swipe='Çevirmek için parmağınızla sola kaydırın'; T.tr.tip='Kaydırın'; T.tr.swiped='Çevirmek için sayfaya tıklayın ya da sürükleyin'; T.tr.tipd='Çevirin';
+  T.tr.swipe='Çevirmek için sola kaydırın'; T.tr.tip='Kaydırın'; T.tr.swiped='Çevirmek için sayfaya tıklayın ya da sürükleyin'; T.tr.tipd='Çevirin';
   T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe'; T.en.swiped='Click or drag the page to turn it'; T.en.tipd='Turn';
   T.tr.full='Tam ekran aç'; T.en.full='Open full screen';
   // when the page is shown inside another site (an embedded frame) it switches to a compact view that fits the frame
