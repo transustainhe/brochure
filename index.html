@@ -16,11 +16,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
 .brand img{height:44px;width:auto;border-radius:8px;background:#fff;padding:4px 8px}
 .brand span{font-weight:700;font-size:15px;letter-spacing:.01em}
-.lang{display:inline-flex;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;background:#fff}
+.lang{display:none !important;border:1.5px solid var(--g);border-radius:999px;overflow:hidden;background:#fff}
 .lang button{appearance:none;border:0;background:transparent;color:var(--g);font:inherit;font-weight:700;font-size:13px;padding:7px 15px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--g);color:#fff}
 .lang button:focus-visible,.nav button:focus-visible,.dl:focus-visible{outline:3px solid #7fb08f;outline-offset:2px}
-h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px;text-wrap:balance}
+h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 18px;text-wrap:balance}
 .lead{display:none}
 .stage{position:relative;display:flex;justify-content:center;padding:6px 0 4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .book{position:relative;perspective:2600px;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
@@ -55,6 +55,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
 .about h2{font-size:17px;margin:0 0 6px;color:var(--g2)}
 .about p{margin:0 0 8px}
 .note{font-size:12.5px;color:var(--mut)}
+.swipe{display:none !important}
 .swipe{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;margin:0 auto 14px;padding:10px 22px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:15.5px;line-height:1.25}
 .swipe svg{width:26px;height:26px;flex:none;animation:nudge 1.5s ease-in-out infinite}
 .swipe .m{display:none}
@@ -70,12 +71,12 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   .top{margin-bottom:10px;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
   .brand span{display:none}
   .brand img{height:40px}
-  .tip{display:none !important}
+  .swipe{display:none !important}
   .swipe{width:auto;margin:0 0 12px;padding:12px 16px;border-radius:14px;font-size:16.5px}
   .swipe svg{width:30px;height:30px}
   .swipe .m,.tip .m{display:inline}
   .swipe .d,.tip .d{display:none}
-  .tip{right:14px;top:300px}
+  .tip{right:14px;top:calc(var(--pw,360px)*0.75)}
 }
 @keyframes nudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(-10px)}}
 #full{display:none}
@@ -116,7 +117,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   <div class="swipe"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="swipe">Çevirmek için sola kaydırın</span><span class="d" data-t="swiped">Çevirmek için sayfaya tıklayın ya da sürükleyin</span></div>
   <div class="stage" id="stage" aria-roledescription="kitapçık">
     <div class="book" id="book"></div>
-    <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="tip">Kaydırın</span><span class="d" data-t="tipd">Çevirin</span></div>
+    <div class="tip" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24H10"/><path d="M22 11 9 24l13 13"/></svg><span class="m" data-t="tip">Çevirin</span><span class="d" data-t="tipd">Çevirin</span></div>
   </div>
 
   <div class="nav">
@@ -130,6 +131,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
     <a class="dl" id="pdf" href="TranSustain-HE-Brosur-TR.pdf" target="_blank" rel="noopener" data-t="pdf">Broşürü PDF olarak aç</a>
     <a class="dl" id="full" href="#" target="_blank" rel="noopener" data-t="full">Tam ekran aç</a>
     <a class="dl alt" id="site" href="https://www.transustainhe.eu" data-t="site">Proje web sitesi</a>
+    <a class="dl alt" id="pdfen" href="TranSustain-HE-Brochure-EN.pdf" target="_blank" rel="noopener" lang="en">English brochure (PDF)</a>
   </div>
 
   <section class="about">
@@ -157,8 +159,8 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
       prev:'Previous page',next:'Next page',page:'Page',of:'/',pdfHref:'TranSustain-HE-Brochure-EN.pdf',
       alt:['Cover: From green campus to sustainable university','Why this project?','The TranSustain HE model: the sustainable university, in three dimensions','Roadmap: from model to practice','2027 pilot implementation','Project partners and contact']}
   };
-  T.tr.swipe='Çevirmek için sola kaydırın'; T.tr.tip='Kaydırın'; T.tr.swiped='Çevirmek için sayfaya tıklayın ya da sürükleyin'; T.tr.tipd='Çevirin';
-  T.en.swipe='Swipe left to turn the page'; T.en.tip='Swipe'; T.en.swiped='Click or drag the page to turn it'; T.en.tipd='Turn';
+  T.tr.swipe='Çevirmek için sola kaydırın'; T.tr.tip='Çevirin'; T.tr.swiped='Çevirmek için sayfaya tıklayın ya da sürükleyin'; T.tr.tipd='Çevirin';
+  T.en.swipe='Swipe left to turn the page'; T.en.tip='Turn'; T.en.swiped='Click or drag the page to turn it'; T.en.tipd='Turn';
   T.tr.full='Tam ekran aç'; T.en.full='Open full screen';
   // when the page is shown inside another site (an embedded frame) it switches to a compact view that fits the frame
   var embedded=false; try{ embedded=window.self!==window.top; }catch(e){ embedded=true; }
@@ -167,11 +169,10 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
   function markUsed(){ if(used) return; used=true; document.getElementById('stage').classList.add('used'); leaves.forEach(function(l){l.classList.remove('peek');}); }
   var book=document.getElementById('book'), stage=document.getElementById('stage');
   var prevB=document.getElementById('prev'), nextB=document.getElementById('next'), count=document.getElementById('count');
-  // language: address (#tr / #en) first, then the visitor's own earlier choice, then the browser language
+  // language: address (#tr / #en) first, then the browser language (Turkish browsers get Turkish, all others English)
   function browserLang(){ try{ var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']); for(var i=0;i<ls.length;i++){ var c=String(ls[i]).toLowerCase(); if(c.indexOf('tr')===0) return 'tr'; if(c) return 'en'; } }catch(e){} return 'en'; }
   function hashLang(){ return location.hash==='#en'?'en':(location.hash==='#tr'?'tr':''); }
   lang=browserLang();
-  try{var s=localStorage.getItem('tshe-lang'); if(s==='en'||s==='tr') lang=s;}catch(e){}
   if(hashLang()) lang=hashLang();
   window.addEventListener('hashchange',function(){ var h=hashLang(); if(h&&h!==lang) setLang(h); });
 
@@ -247,6 +248,7 @@ h1{font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;margi
     document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t'); if(t[k]) el.textContent=t[k];});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false');});
     document.getElementById('pdf').setAttribute('href',t.pdfHref);
+    document.getElementById('pdfen').hidden=(l!=='tr');
     document.getElementById('full').setAttribute('href',location.href.split('#')[0]+'#'+l);
     prevB.setAttribute('aria-label',t.prev); nextB.setAttribute('aria-label',t.next);
     book.querySelectorAll('img').forEach(function(im){var i=+im.dataset.p; im.src=src(i); im.alt=t.alt[i-1];});
